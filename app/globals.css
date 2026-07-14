@@ -1,0 +1,85 @@
+@import "tailwindcss";
+
+/* ---------------------------------- */
+/* Design tokens — ALIGN design system */
+/* ---------------------------------- */
+@theme {
+  /* Palette */
+  --color-base: #0a0a0a;
+  --color-base-soft: #111214;
+  --color-accent: #00e5ff;
+  --color-accent-soft: #66efff;
+  --color-accent-dim: rgba(0, 229, 255, 0.35);
+
+  /* Typography */
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-space-grotesk), var(--font-geist-sans),
+    ui-sans-serif, system-ui, sans-serif;
+
+  /* Motion */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Deep glass panel — the core surface treatment of the site */
+@utility glass {
+  background: rgb(255 255 255 / 0.05);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgb(255 255 255 / 0.1);
+  box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.5);
+}
+
+/* ---------------------------------- */
+/* Base                               */
+/* ---------------------------------- */
+html {
+  color-scheme: dark;
+  /* Hide the native scrollbar — Lenis drives the scroll */
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+html::-webkit-scrollbar {
+  display: none;
+}
+
+body {
+  background: var(--color-base);
+  color: #fafafa;
+  font-family: var(--font-sans);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  letter-spacing: -0.04em;
+}
+
+::selection {
+  background: var(--color-accent);
+  color: #0a0a0a;
+}
+
+/* ---------------------------------- */
+/* Lenis smooth-scroll integration    */
+/* ---------------------------------- */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
